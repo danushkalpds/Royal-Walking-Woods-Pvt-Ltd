@@ -10,13 +10,15 @@ A) BANK DETAILS (do this BEFORE going live)
      Customers who choose "Bank deposit" will see exactly this text.
 
 B) CHANGE A PRICE OR THE DISCOUNT
+  (If the Google Sheet is connected (see H), change these in the Products tab of the sheet instead.)
   1. In app.js find the product, for example   name:"Derby Handle"
   2. Change the lines under it:
        price:1250            the selling price for one piece (numbers only, no commas)
        oldPrice:1800         the crossed-out usual price. Type 0 to hide it
-       discountBadge:"Up to 50% OFF"      the badge on the product (English). Type "" for no badge
-       discountBadgeSi:"50% දක්වා වට්ටම්"  the same badge in Sinhala
-  3. The yellow "Up to 50% discount" messages at the top bar, popup and home page are written in the
+       buy2get1:true         Buy 2 Get 1 Free: every 3rd piece (any finish) is free. Use false for no offer
+       discountBadge:"Buy 2 Get 1 Free"   the badge on the product (English). Type "" for no badge
+       discountBadgeSi:"2ක් ගත්තොත් 1ක් නොමිලේ"  the same badge in Sinhala
+  3. The top bar, popup and home page messages ("Special price", "Buy 2 Get 1 Free") are written in the
      list called SI and in the page files. Ask your web person to change them if the offer changes.
 
 C) ADD OR CHANGE A PRODUCT PHOTO
@@ -29,7 +31,7 @@ C) ADD OR CHANGE A PRODUCT PHOTO
   4. Extra photos of the same product (shown as small pictures under the big one):
        galleryImages:["images/a.jpg","images/b.jpg"],
   5. Walking stick with a different photo for each finish:
-       finishImages:{natural:"images/n.jpg", mahogany:"images/m.png", ebony:"images/e.png"},
+       finishImages:{red:"images/r.png", brown:"images/b.png", black:"images/k.png"},
   6. If you type a wrong file name, the site shows the drawn picture instead of a broken icon.
      If a photo does not appear, check the spelling and capital letters of the file name.
 
@@ -49,3 +51,11 @@ F) SINHALA / ENGLISH
 G) ORDERS AND PAYMENTS
   Orders open in WhatsApp (077 128 4760) and are also kept in the customer's own browser.
   For automatic order storage and real card payments you need hosting plus a gateway such as PayHere and a small backend.
+
+H) GOOGLE SHEET + EMAIL ALERTS (free)
+  When you connect the Google Sheet (set orderEndpoint at the top of app.js), prices, stock, discounts, descriptions,
+  photos, delivery charge and reviews are managed in the sheet instead of this file, and every order is saved
+  in the sheet (orders, items, payments with receipt numbers, customers, courier details) and EMAILED to you
+  (with product photos). Telegram messages are optional.
+  Follow SHEET-SETUP-SI.txt (Sinhala, step by step). The code is in apps-script/Code.gs.
+  The product list in app.js then only acts as a backup if the sheet cannot be reached.

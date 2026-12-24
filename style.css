@@ -99,3 +99,11 @@ footer{background:#2a1220;color:#dfcdd4;padding:48px 0 24px;font-size:.95rem}foo
 .stage{position:relative}.chips li.hot{background:var(--saffron);color:#2a1220}
 .offer.wa{background:var(--mint);justify-content:center}.offer.wa div{padding:34px 28px}.offer.wa .acts{margin-top:18px}
 .gal figure img{background:#fff}
+.soldout .art{filter:grayscale(1);opacity:.65}.dbadge.out{background:#444;color:#fff}
+.stars{color:#e0a000;letter-spacing:1px}.stars small{color:var(--mute);letter-spacing:0}
+.low{color:#b03a2e;font-weight:600;font-size:.9rem}
+.rv{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.rv h3{font-size:1.05rem}
+.rvi{padding:8px 0;border-bottom:1px solid var(--line)}.rvi p{color:var(--mute);font-size:.95rem}
+.lnk.left{margin:8px 0 0;text-align:left}
+.sum .save{color:#0a7a5a;font-weight:700}.promo{color:#0a7a5a;font-weight:600;font-size:.92rem}.nudge.ok{color:#0a7a5a!important}
+.stage img{filter:drop-shadow(0 10px 14px #2a122044)}

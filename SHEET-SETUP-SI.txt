@@ -1,0 +1,105 @@
+GOOGLE SHEET + TELEGRAM සම්බන්ධ කිරීමේ මාර්ගෝපදේශය (සියල්ල නොමිලේ)
+=====================================================================
+මේක කළාම මේ දේවල් Google Sheet එකකින් කළමනාකරණය කරන්න පුළුවන්:
+  Products    - භාණ්ඩවල නම, මිල, වට්ටම, තොගය (stock), විස්තරය, ඡායාරූප. වෙබ් අඩවිය මෙතනින් කියවනවා.
+  Orders      - හැම ඇණවුමක්ම: පාරිභෝගික විස්තර, ලිපිනය, ගෙවීම් ක්‍රමය, බෙදාහැරීමේ ගාස්තුව, courier විස්තර.
+  OrderItems  - ඇණවුමක තියෙන භාණ්ඩ.
+  Payments    - ලදුපත් (receipts) සහ ගෙවීම්. ගෙවීම PAID කළාම ලදුපත් අංකය (RCP-00001) ඉබේම වැටෙනවා.
+  Customers   - පාරිභෝගික විස්තර (ඉබේම හැදෙනවා).
+  Reviews     - පාරිභෝගික සමාලෝචන. ඔබ YES කළාම අඩවියේ පෙනෙනවා.
+  Settings    - බෙදාහැරීමේ ගාස්තුව.
+  Summary     - මුළු විකුණුම්, ලැබූ ගෙවීම්, ඉතිරි ගෙවීම්, courier වියදම.
+ඇණවුමක් ආවම ඔබේ Gmail එකට email එකක් (ඡායාරූප සමඟ) ඉබේම ලැබෙනවා, අලුත් සමාලෝචනයක් ආවමත්, තොගය අඩු වුණාමත් එහෙමයි.
+අවශ්‍ය නම් Telegram පණිවිඩයකුත් (නොමිලේ) ගන්න පුළුවන්, ඒක අවශ්‍ය නැත්නම් Telegram කොටස් මඟ හරින්න.
+
+සටහන: මේ කේතය මම පරීක්ෂා කළේ Google Sheet එකක් අනුකරණය කරන පරීක්ෂණ පරිසරයක. ඔබේ සැබෑ Google ගිණුමේ මුල්ම වතාවට
+දුවද්දී මොනවා හරි පොඩි අවුලක් එන්න පුළුවන්. එහෙම වුණොත් Sheet එක නොමැතිව පවා අඩවිය වැඩ කරනවා (ඇතුළත භාණ්ඩ
+ලැයිස්තුව පෙන්වනවා, ඇණවුම් වට්ස්ඇප් හරහා යනවා).
+
+--------------------------------------------------------------------
+පියවර 1 (අවශ්‍ය නම් පමණයි): Telegram bot එකක් හදන්න
+  Email එක ප්‍රමාණවත් නම් පියවර 1 සම්පූර්ණයෙන්ම මඟ හරින්න.
+  1. Telegram එකේ @BotFather විවෘත කරන්න.  /newbot  යවන්න. නමක් දෙන්න, ඊළඟට  bot  වලින් අවසන් වෙන username එකක්.
+  2. එයා දෙන "token" එක පිටපත් කරගන්න (කාටවත් නොදෙන්න).
+  3. ඔබේ අලුත් bot විවෘත කර Start ඔබලා "hi" යවන්න.
+  4. බ්‍රවුසරයේ  https://api.telegram.org/botTOKEN/getUpdates  විවෘත කරන්න (TOKEN වෙනුවට ඔබේ token).
+     ඒකේ  "chat":{"id":123456789  වගේ ඉලක්කමක් තියෙනවා. ඒක ඔබේ CHAT_ID.
+
+පියවර 2: Google Sheet + Apps Script
+  1. sheets.google.com වලින් **අලුත්, හිස්** Sheet එකක් හදන්න (නම: Royal Walking Woods).
+     (කලින් version එකේ setup කරපු Sheet එකක් නම් ඒක භාවිත කරන්න එපා. Tab වල තීරු වෙනස් වෙලා, setup එක ඒක ප්‍රතික්ෂේප කරනවා.)
+  2. උඩ මෙනුවේ  Extensions > Apps Script  ඔබන්න.
+  3. තියෙන කේතය මකලා, apps-script/Code.gs ගොනුවේ සියල්ල පිටපත් කර ඇලවන්න. Save කරන්න.
+  4. (Telegram ගන්න නම් පමණයි. නැත්නම් මේ පියවර මඟ හරින්න.) වම් පැත්තේ Project Settings (ගියර් ලකුණ) > Script properties > Add script property:
+        BOT_TOKEN = (පියවර 1 හි token)
+        CHAT_ID   = (පියවර 1 හි ඉලක්කම)
+  5. උඩ function තේරීමෙන්  setup  තෝරලා Run ඔබන්න. අවසර ඉල්ලුවොත්: ඔබේ ගිණුම තෝරන්න > Advanced > Go to project > Allow.
+     ඉන්පසු Sheet එකේ tab ගොඩක් හැදිලා, Products tab එකේ භාණ්ඩ 11ක් (හැරමිටිය 1ක් සහ පූජා භාණ්ඩ 10ක්) ඇවිත් ඇති.
+  6.  testAlerts  Run කරන්න. ඔබේ Gmail එකට "New order RWW-000000" email එකක් ආවොත් හරි (Spam folder එකත් බලන්න). Telegram සකසා ඇත්නම් ඒකටත් පණිවිඩයක් එනවා.
+     (email යවන්න අවසර ඉල්ලුවොත් ඒකත් Allow කරන්න.)
+
+පියවර 3: Web app එක පළ කරන්න
+  1. දකුණු උඩ Deploy > New deployment > ගියර් ලකුණෙන් "Web app" තෝරන්න.
+  2. Execute as: Me      Who has access: Anyone      > Deploy.
+  3. ලැබෙන Web app URL එක (https://script.google.com/macros/s/.../exec) පිටපත් කරගන්න.
+  4. පරීක්ෂා කිරීමට: ඒ URL එකේ අගට  ?action=catalog  එකතු කර බ්‍රවුසරයේ විවෘත කරන්න. භාණ්ඩ ලැයිස්තුව JSON ලෙස පෙනුනොත් හරි.
+
+පියවර 4: අඩවියට සම්බන්ධ කරන්න
+  1. app.js විවෘත කර  orderEndpoint:""  සොයන්න. quotes අතරට Web app URL එක දාන්න.
+  2. siteUrl ඔබේ අඩවියේ ලිපිනයට (https://danushkalpds.github.io/Royal-Walking-Woods-Pvt-Ltd/) සමානදැයි බලන්න.
+  3. අලුත් ගොනු සියල්ල GitHub එකට නැවත upload කරන්න (index.html, shop.html, about.html, contact.html, style.css, app.js, images ෆෝල්ඩරය).
+  4. අඩවියෙන් පරීක්ෂණ ඇණවුමක් දාලා Sheet එක සහ Telegram බලන්න.
+
+--------------------------------------------------------------------
+දිනපතා භාවිතය
+PRODUCTS tab
+  - මිල වෙනස් කරන්න: price තීරුව.   කපපු මිල: oldPrice (0 නම් නොපෙනේ).   වට්ටම් ලේබලය: discountBadge / discountBadgeSi.
+  - තොගය: stock තීරුවේ ඉලක්කමක් දාන්න. ඇණවුමක් ආවම ඉබේම අඩු වෙනවා. 0 නම් "Out of stock" වෙනවා. හිස්ව තැබුවොත් සීමාවක් නෑ.
+  - active = NO කළොත් භාණ්ඩය අඩවියේ නොපෙනේ.
+  - නම / විස්තරය: name, nameSi, description, descriptionSi.
+  - 2ක් ගත්තොත් 1ක් නොමිලේ: buy2get1 = YES කළ භාණ්ඩයක් ඕනෑම වර්ණ මිශ්‍රණයකින් 3ක් ගත්තොත් එකක් නොමිලේ (6ක් ගත්තොත් 2ක්). NO කළොත් ඒක නවතිනවා. වට්ටම Orders හි Promo discount තීරුවේ සේව් වෙනවා.
+  - ඡායාරූප (image තීරුව):
+       (අ) GitHub එකේ images ෆෝල්ඩරයට ඡායාරූපය upload කර,   images/my-photo.jpg   කියලා ලියන්න, නැතහොත්
+       (ආ) Google Drive එකේ ඡායාරූපය "Anyone with the link" ලෙස share කර, share link එක කෙලින්ම අලවන්න.
+    වර්ණ තුනට වෙනම ඡායාරූප: imageRed (රතු මහෝගනි), imageBrown (තද දුඹුරු), imageBlack (කළු).   අමතර ඡායාරූප: gallery (කොමාවෙන් වෙන් කර).
+    multiply = YES (සුදු පසුබිමක් තියෙන ඡායාරූපවලට),  cover = YES (මුළු කොටුවම පුරවන ඡායාරූපවලට).
+  - වෙනස් කිරීම් අඩවියේ පෙනීමට විනාඩියක් පමණ ගත වෙයි.
+  - අලුත් භාණ්ඩයක්: අන්තිම පේළියට යටින් අලුත් පේළියක් එකතු කරන්න. id එක අලුත් එකක් වෙන්න ඕන, හිස්තැන් නැතුව.
+
+ORDERS tab
+  - Status: NEW > CONFIRMED > PACKED > SHIPPED > DELIVERED. CANCELLED කළොත් තොගය ආපසු එකතු වෙනවා.
+  - Subtotal, Promo discount (නොමිලේ එකේ වටිනාකම), Delivery charge, Total ඉබේම වැටෙනවා.
+  - Courier company, Tracking no, Courier cost: ඔබ අතින් පුරවන්න. (Courier cost එක Summary එකට ගණන් වෙනවා.)
+  - Payment status: PENDING / PAID / REFUNDED.
+PAYMENTS tab
+  - ගෙවීම ලැබුණාම Status එක PAID කරන්න. ඉබේම ලදුපත් අංකය, ලැබූ මුදල සහ දිනය වැටෙනවා, Orders හි payment status එකත් PAID වෙනවා.
+REVIEWS tab
+  - අලුත් සමාලෝචනයක් ආවම Telegram පණිවිඩයක් එනවා. Approved = YES කළොත් විතරයි අඩවියේ පෙනෙන්නේ.
+SETTINGS tab
+  - DeliveryCharge: පාරිභෝගිකයා ගෙවන බෙදාහැරීමේ ගාස්තුව (0 = නොමිලේ).  FreeDeliveryOver: මේ මුදලට වැඩි නම් නොමිලේ.
+    සැලකිය යුතුයි: අඩවියේ බොහෝ තැන්වල "Free delivery" කියා ලියා තියෙනවා. ගාස්තුවක් දැම්මොත් ඒ වචනත් වෙනස් කරන්න ඕන.
+
+--------------------------------------------------------------------
+වැදගත්
+  - Code.gs වෙනස් කළොත්: Deploy > Manage deployments > පැන්සල ලකුණ > Version: New version > Deploy.
+  - Web app URL එක ප්‍රසිද්ධ ලිපිනයක්. එයින් කියවන්න පුළුවන් ඔබේ භාණ්ඩ ලැයිස්තුව සහ අනුමත සමාලෝචන පමණයි. පාරිභෝගික විස්තර නෑ.
+    බොරු ඇණවුම් යවන්න උත්සාහ කළොත් කේතය දත්ත පරීක්ෂා කරනවා (මිල, තොගය, දුරකථන අංකය), ඒත් සම්පූර්ණයෙන් වැළැක්විය නොහැක.
+  - Sheet එක ප්‍රසිද්ධ කරන්න එපා. ඒකේ පාරිභෝගිකයන්ගේ දුරකථන අංක සහ ලිපින තියෙනවා.
+  - නොමිලේ Gmail ගිණුමකින් Apps Script වලින් දිනකට email 100කට වඩා යවන්න බෑ (Google ගේ ලේඛන අනුව, වෙනස් වෙන්න පුළුවන්). එක් ඇණවුමකට email එකයි, ඒ නිසා දිනකට ඇණවුම් 100ක් දක්වා ප්‍රමාණවත්.
+    ඊට වැඩි නම් Telegram භාවිත කරන්න.
+  - Sheet එකට ළඟා වෙන්න බැරි වුණොත් ඇණවුම තවමත් වට්ස්ඇප් හරහා යනවා. ඒ අවස්ථාවේ තොගය පරීක්ෂා වෙන්නේ නෑ.
+  - දුරකථන අංක තීරුවේ ඉදිරියෙන් ' (apostrophe) තියෙන්න පුළුවන්. ඒක Google Sheets අංකයේ 0 නොමැකීමට යොදන ක්‍රමයක්, ඒක බිය වෙන්න එපා.
+
+--------------------------------------------------------------------
+GitHub එකේ පරණ ඡායාරූප ඉවත් කරන්න
+  ඔබේ GitHub repository එකේ  images  ෆෝල්ඩරයේ ඇති පරණ හැරමිටි ඡායාරූප ඔක්කොම මකන්න (stick-clean-1.jpg, stick-clean-2.jpg, stick-collage.jpg,
+  stick-clean-1-mahogany.png, stick-clean-1-ebony.png, offer-retail.jpg, offer-wholesale.jpg, collection.jpg, hero.jpg, derby-mahogany.jpg,
+  shop-stand.jpg, stick-handle.jpg, stick-tip.jpg, stick-shaft.jpg, stick-full.jpg, stick-natural.png, stick-mahogany.png, stick-ebony.png ආදිය).
+  ලේසිම ක්‍රමය: repository එකේ  images  ෆෝල්ඩරය සම්පූර්ණයෙන්ම මකලා, මේ zip එකේ ඇති  images  ෆෝල්ඩරය අලුතින් upload කරන්න.
+  (පූජා භාණ්ඩවල ඡායාරූප: fan-natural.jpg, fan-gold.jpg, cloth.jpg, pack.jpg ද එයට ඇතුළත්.)
+
+--------------------------------------------------------------------
+Email අමතර සැකසුම් (අවශ්‍ය නම් පමණයි)  -  Project Settings > Script properties
+  OWNER_EMAIL = වෙනත් email ලිපිනයකට යවන්න ඕන නම් (නැත්නම් Sheet එකේ හිමිකරුගේ Gmail එකට යනවා)
+  EMAIL_ALERTS = NO  (email නවත්තන්න ඕන නම්)
+  BOT_TOKEN සහ CHAT_ID = Telegram පණිවිඩත් ගන්න ඕන නම්
